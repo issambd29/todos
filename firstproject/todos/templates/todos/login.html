@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Ethereal Login | Dark Canvas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #05070f;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', 'Poppins', sans-serif;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+            color: #edf2ff;
+            position: relative;
+            overflow-x: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* abstract animated gradient background — same ethereal drift */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 40%, rgba(79, 70, 229, 0.2), rgba(6, 182, 212, 0.05), transparent 70%),
+                        repeating-linear-gradient(45deg, rgba(255,255,255,0.01) 0px, rgba(255,255,255,0.01) 2px, transparent 2px, transparent 8px);
+            animation: slowDrift 28s infinite alternate;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes slowDrift {
+            0% { transform: translate(0%, 0%) rotate(0deg); }
+            100% { transform: translate(4%, 6%) rotate(2deg); }
+        }
+
+        /* main glass orb container — elegant, icon-free */
+        .login-container {
+            max-width: 520px;
+            width: 100%;
+            margin: 0 auto;
+            background: rgba(8, 12, 24, 0.65);
+            backdrop-filter: blur(18px);
+            border-radius: 3rem;
+            box-shadow: 0 30px 50px -25px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(139, 92, 246, 0.2);
+            padding: 2.5rem 2.2rem 3rem;
+            position: relative;
+            z-index: 2;
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border-bottom: 2px solid rgba(99, 102, 241, 0.4);
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            .login-container { padding: 1.8rem 1.5rem 2.2rem; border-radius: 2rem; }
+        }
+
+        /* floating abstract shapes — no icons, just atmosphere */
+        .login-container::after,
+        .login-container::before {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(65px);
+            opacity: 0.45;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .login-container::before {
+            width: 280px;
+            height: 280px;
+            background: #4f46e5;
+            top: -90px;
+            right: -70px;
+            mix-blend-mode: soft-light;
+        }
+        .login-container::after {
+            width: 340px;
+            height: 340px;
+            background: #0d9488;
+            bottom: -100px;
+            left: -80px;
+            mix-blend-mode: soft-light;
+        }
+
+        /* title — expressive, gradient text with underline accent */
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 620;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #e0e7ff, #a5b4fc, #818cf8);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.25rem;
+            position: relative;
+            display: inline-block;
+        }
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #818cf8, transparent);
+            border-radius: 4px;
+        }
+
+        /* subtle description line */
+        .login-sub {
+            margin: 1.2rem 0 2rem 0;
+            font-size: 0.85rem;
+            color: #9ca3cf;
+            border-left: 2px solid #818cf8;
+            padding-left: 12px;
+            letter-spacing: 0.3px;
+        }
+
+        /* form group — smooth inputs inspired by task manager */
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin: 1.8rem 0 1.2rem;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 0.9rem 1.4rem;
+            border: 1.5px solid #1e293b;
+            border-radius: 80px;
+            font-size: 0.95rem;
+            background: #070b17;
+            color: #eef2ff;
+            transition: all 0.2s;
+            font-family: inherit;
+            outline: none;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .input-field:focus {
+            border-color: #a78bfa;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.3);
+        }
+
+        .input-field::placeholder {
+            color: #4b556d;
+            font-weight: 380;
+            letter-spacing: 0.2px;
+        }
+
+        /* primary login button — matches "add task" / "register" style */
+        .login-btn {
+            background: linear-gradient(95deg, #1e293b, #0f172a);
+            border: none;
+            padding: 0.9rem 1.8rem;
+            border-radius: 80px;
+            font-weight: 550;
+            font-size: 0.85rem;
+            color: #e0e7ff;
+            cursor: pointer;
+            transition: all 0.25s;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            backdrop-filter: blur(4px);
+            border: 0.5px solid rgba(139, 92, 246, 0.4);
+            width: 100%;
+            margin-top: 0.2rem;
+        }
+
+        .login-btn:hover {
+            background: #4f46e5;
+            box-shadow: 0 0 14px #6366f1;
+            transform: scale(0.98);
+            letter-spacing: 1.2px;
+        }
+
+        /* footer area — create account button + optional divider */
+        .auth-footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid rgba(129, 140, 248, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .footer-text {
+            font-size: 0.85rem;
+            color: #9ba3c7;
+            letter-spacing: 0.2px;
+        }
+
+        /* secondary button — "create account" with subtle outline, pure style */
+        .create-account-btn {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(129, 140, 248, 0.5);
+            padding: 0.7rem 1.6rem;
+            border-radius: 80px;
+            font-weight: 500;
+            font-size: 0.8rem;
+            color: #cbd5ff;
+            cursor: pointer;
+            transition: all 0.25s;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            backdrop-filter: blur(4px);
+            width: auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-family: inherit;
+        }
+
+        .create-account-btn:hover {
+            background: #4f46e5;
+            border-color: #a78bfa;
+            color: white;
+            box-shadow: 0 0 12px #6366f1;
+            transform: translateY(-2px);
+            letter-spacing: 1px;
+        }
+
+        /* optional focus ring */
+        button:focus-visible, input:focus-visible, a:focus-visible {
+            outline: 2px solid #a78bfa;
+            outline-offset: 3px;
+        }
+
+        /* pulse animation on container like task manager */
+        @keyframes borderPulse {
+            0% { border-color: rgba(129, 140, 248, 0.2); }
+            100% { border-color: rgba(129, 140, 248, 0.6); }
+        }
+        .login-container {
+            animation: borderPulse 4s infinite alternate;
+        }
+
+        /* subtle hover effect on inputs */
+        .input-field:hover {
+            border-color: #4f46e5;
+        }
+
+        /* responsive fine-tuning */
+        @media (max-width: 520px) {
+            h1 {
+                font-size: 1.9rem;
+            }
+            .login-container {
+                padding: 1.6rem 1.2rem 2rem;
+            }
+            .login-btn, .create-account-btn {
+                padding: 0.7rem 1.2rem;
+            }
+            .auth-footer {
+                gap: 0.7rem;
+            }
+        }
+
+        /* no icons anywhere — pure typographic and glass design */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0e1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4f46e5;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h1>Login.</h1>
+        <div class="login-sub">welcome back — enter your credentials</div>
+
+        <form class="login-form" method="POST">
+            {% csrf_token %}
+            <input type="text" name="username" id="username" class="input-field" placeholder="enter username" required autocomplete="off">
+            <input type="password" name="password" id="password" class="input-field" placeholder="enter password" required>
+            <button type="submit" class="login-btn">login →</button>
+        </form>
+
+        <div class="auth-footer">
+            <a href="{% url 'register' %}" class="create-account-btn">create account</a>
+        </div>
+    </div>
+</body>
+</html>
