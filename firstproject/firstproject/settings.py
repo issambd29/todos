@@ -26,7 +26,9 @@ SECRET_KEY = 'django-insecure-n*t(oj90w=f9-(j2xh7=134fiij5$!l$^qbb#r+i__ul3qg5w4
 DEBUG = True
 
 ALLOWED_HOSTS = ["*"]
-
+CSRF_TRUSTED_ORIGINS = [
+    "https://todos-g2ia.onrender.com",
+]
 # Application definition
 
 INSTALLED_APPS = [
